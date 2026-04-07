@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+  }
+
+  body {
+    @apply bg-gray-100 dark:bg-gray-950 text-gray-900 dark:text-gray-100;
+    min-height: 100vh;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer utilities {
+  .bg-gray-850 {
+    background-color: #1a202c;
+  }
+
+  /* Smooth transitions for dark mode */
+  .dark-transition {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 2px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+/* Textarea lined paper */
+textarea.lined {
+  line-height: 1.8rem;
+  background-attachment: local;
+}
+
+/* Calendar day hover ring */
+.day-cell-hover:hover {
+  outline: 1.5px solid var(--cal-accent);
+  outline-offset: -1px;
+}
+
+/* Page load fade-in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.4s ease both;
+}
+
+/* Spiral ring shimmer */
+@keyframes shimmer {
+  0%   { border-color: #aaa; }
+  50%  { border-color: #ccc; }
+  100% { border-color: #aaa; }
+}
